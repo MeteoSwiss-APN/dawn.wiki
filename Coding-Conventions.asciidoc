@@ -8,7 +8,7 @@ This document attempts to describe a few coding standards that are being used in
 Supported C++17 Language and Library Features
 =============================================
 
-We do not impose any restrictions on C++17 features. The generated code however needs to be compliant to C++11. While we generally allow the usage of C++ exceptions, you should avoid them at the interface boundary to make exposing the API more convenient.
+We do not impose any restrictions on C\{++}17 features. The generated code however needs to be compliant to C\{++}11. While we generally allow the usage of C\{++} exceptions, you should avoid them at the interface boundary to make exposing the API more convenient.
 
 Style Issues
 ============
