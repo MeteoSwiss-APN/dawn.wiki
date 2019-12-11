@@ -8,7 +8,7 @@ This document attempts to describe a few coding standards that are being used in
 Supported C++17 Language and Library Features
 =============================================
 
-We do not impose any restrictions on C\{++}17 features. The generated code however needs to be compliant to C\{++}11. While we generally allow the usage of C\{++} exceptions, you should avoid them at the interface boundary to make exposing the API more convenient.
+We do not impose any restrictions on {cpp}17 features. The generated code however needs to be compliant to {cpp}11. While we generally allow the usage of {cpp} exceptions, you should avoid them at the interface boundary to make exposing the API more convenient.
 
 Style Issues
 ============
@@ -29,7 +29,7 @@ For types, functions and enumerators you should follow the LLVM style.
 Source Code Formatting
 ======================
 
-These rules have been updated as of December 2019. All new code should conform to these rules. Old code can be adapted continousely if it is affected by a new task. 
+These rules have been updated as of December 2019. All new code should conform to these rules. Old code can be adapted continuously if it is affected by a new task. 
 
 Source Code Width
 ^^^^^^^^^^^^^^^^^
