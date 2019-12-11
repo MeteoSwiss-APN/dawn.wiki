@@ -31,63 +31,6 @@ Source Code Formatting
 
 These rules have been updated as of December 2019. All new code should conform to these rules. Old code can be adapted continuously if it is affected by a new task. 
 
-Source Code Width
-^^^^^^^^^^^^^^^^^
-
-You may use up to 100 columns of text when writing your code (instead of 80 as dictated by LLVM). The rationale behind this is that we do not live in the 90s any more and people usually have wide screens.
-
-Spaces Before Parentheses
-^^^^^^^^^^^^^^^^^^^^^^^^^
-
-You should never use spaces before parentheses. For example, this is good
-
-[source,cpp]
-----
-  if(x) ...
-  for(i = 0; i != 100; ++i) ...
-
-  somefunc(42);
-  assert(3 != 4 && "laws of math are failing me");
-
-  A = foo(42, 92) + bar(X);
-----
-
-and this is bad
-
-[source,cpp]
-----
-  if (x) ...
-  for (i = 0; i != 100; ++i) ...
-
-  somefunc (42);
-  assert (3 != 4 && "laws of math are failing me");
-
-  A = foo (42, 92) + bar (X);
-----
-
-Pointer and Reference Alignment
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-You should always align pointers and references on the left i.e directly following the type. For example, this is considered good
-
-[source,cpp]
-----
-  int* a = ...
-  int& b = ...
-
-  const char** ptr = ...
-----
-
-while the following is considered bad
-
-[source,cpp]
-----
-  int *a = ...
-  int &b = ...
-
-  const char **ptr = ...
-----
-
 Minimal Code
 ^^^^^^^^^^^^
 
