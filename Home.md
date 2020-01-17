@@ -1,6 +1,6 @@
-# Welcome to the dawn wiki!
+# Dawn
 
-This is the **wiki** for dawn and **gtclang**. For more information please refer to:
+## Table of Contents
 
 * Our [general description](https://github.com/MeteoSwiss-APN/dawn/blob/master/README.md)
 * The build instructions for [dawn](https://github.com/MeteoSwiss-APN/dawn/blob/master/dawn/README.md) and [gtclang](https://github.com/MeteoSwiss-APN/dawn/blob/master/gtclang/README.md)
