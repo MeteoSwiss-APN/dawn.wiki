@@ -1,3 +1,9 @@
+# Dawn
+
+## Unit tests
+
+### AST
+
 Dawn::Unit::AST::OffsetsTest.CartesianConstruction
 Dawn::Unit::AST::OffsetsTest.UnstructuredConstruction
 Dawn::Unit::AST::OffsetsTest.NullConstruction
@@ -8,6 +14,8 @@ Dawn::Unit::AST::OffsetsTest.AddUnstructured
 Dawn::Unit::AST::OffsetsTest.isZero
 Dawn::Unit::AST::OffsetsTest.verticalOffset
 Dawn::Unit::AST::OffsetsTest.to_string
+
+### Optimizer
 
 Dawn::Unit::Optimizer::ColoringAlgorithmTest.Test1
 Dawn::Unit::Optimizer::ColoringAlgorithmTest.Test2
@@ -78,6 +86,8 @@ Dawn::Unit::Optimizer::Passes::TestFieldAccessIntervals.test_field_access_interv
 Dawn::Unit::Optimizer::Passes::TestFieldAccessIntervals.test_field_access_interval_03
 Dawn::Unit::Optimizer::Passes::TestFieldAccessIntervals.test_field_access_interval_04
 Dawn::Unit::Optimizer::Passes::TestFieldAccessIntervals.test_field_access_interval_05
+
+### IIR
 
 Dawn::Unit::IIR::ExtentsTest.CartesianConstruction
 Dawn::Unit::IIR::ExtentsTest.UnstructuredConstruction
@@ -154,6 +164,8 @@ Dawn::Unit::IIR::IIRSerializerTest.IIRTestsReduce
 Dawn::Unit::IIR::IIRSerializerTest.IIRTestsWeightedReduce
 Dawn::Unit::IIR::IIRSerializerTest.IIRTests
 
+### SIR
+
 Dawn::Unit::SIR::ASTTest.RTTI
 Dawn::Unit::SIR::ASTTest.Clone
 Dawn::Unit::SIR::ASTTest.ReplaceExpr
@@ -204,6 +216,8 @@ Dawn::Unit::SIR::SIRSerializeTest/StencilFunctionTest.Intervals/4-byteobject<00-
 Dawn::Unit::SIR::SIRSerializeTest/StencilFunctionTest.Intervals/4-byteobject<01-0000-00>
 Dawn::Unit::SIR::SIRSerializeTest/GlobalVariableTest.Value/4-byteobject<00-0000-00>
 Dawn::Unit::SIR::SIRSerializeTest/GlobalVariableTest.Value/4-byteobject<01-0000-00>
+
+### Support
 
 Dawn::Unit::Support::SmallVectorTest/dawn::SmallVector<(anonymous namespace)::Constructable, 0u>.EmptyVectorTest
 Dawn::Unit::Support::SmallVectorTest/dawn::SmallVector<(anonymous namespace)::Constructable, 0u>.PushPopTest
@@ -412,13 +426,25 @@ Dawn::Unit::Support::RangeToString.ignoreIfEmptyL
 Dawn::Unit::Support::TypeTest.Construction
 Dawn::Unit::Support::TypeTest.Stringify
 
+### CodeGen
+
 Dawn::Unit::CodeGen::Naive::CodeGenNaiveTest.NonOverlappingInterval
 Dawn::Unit::CodeGen::Naive::CodeGenNaiveTest.LaplacianStencil
+
+### Validator
 
 Dawn::Unit::Validator::TypeCheckerTest.UnstructuredCheck01
 Dawn::Unit::Validator::TypeCheckerTest.UnstructuredCheck02
 Dawn::Unit::Validator::TypeCheckerTest.UnstructuredCheck03
 Dawn::Unit::Validator::TypeCheckerTest.UnstructuredCheck04
+
+## Integration tests
+
+Dawn::Integration::IIRDeserializerTest.CopyStencil
+Dawn::Integration::IIRDeserializerTest.LapStencil
+Dawn::Integration::IIRDeserializerTest.UnstructuredSumEdgeToCells
+
+# DawnC
 
 DawnC::Unit::OptionsTest.OptionsEntryInteger
 DawnC::Unit::OptionsTest.OptionsEntryDouble
@@ -437,12 +463,17 @@ DawnC::Unit::CompilerTest.CodeGenDiffusion (Disabled)
 DawnC::Unit::CompilerTest.CodeGenTriGradient (Disabled)
 DawnC::Unit::CompilerTest.CodeGenQuadGradient (Disabled)
 
-Dawn::Integration::IIRDeserializerTest.CopyStencil
-Dawn::Integration::IIRDeserializerTest.LapStencil
-Dawn::Integration::IIRDeserializerTest.UnstructuredSumEdgeToCells
+# GTClang
+
+## Unit tests
+
+### Support
 
 GTClang::Unit::Support::StringUtilTest.SplitString
 GTClang::Unit::Support::StringUtilTest.TokenizeString
+
+### Frontend
+
 GTClang::Unit::Frontend::ParsingTest.Setup
 GTClang::Unit::Frontend::ParsingTest.Assignment
 GTClang::Unit::Frontend::ParsingTest.Unop
@@ -451,6 +482,8 @@ GTClang::Unit::Frontend::ParsingTest.TernOp
 GTClang::Unit::Frontend::ParsingTest.IfStmt
 GTClang::Unit::Unittest::UnittestEnvironmentTest.TestCaseName
 GTClang::Unit::Unittest::UnittestEnvironmentTest.TestName
+
+## Integration tests
 
 GTClang::Integration::Accesses/Simple01
 GTClang::Integration::Accesses/Simple02
@@ -561,6 +594,8 @@ GTClang::Integration::Regression/globals_dependencies_issue401
 GTClang::Integration::SIR/AccessTest
 GTClang::Integration::SIR/CopyTest
 GTClang::Integration::SIR/StencilFnCallTest
+
+### CodeGen
 
 GTClang::Integration::CodeGen::copy_stencil_gt_test
 GTClang::Integration::CodeGen::lap_gt_test
