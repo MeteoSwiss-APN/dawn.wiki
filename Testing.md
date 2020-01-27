@@ -4,6 +4,8 @@
 
 ### AST
 
+Scope: AST only
+
 Dawn::Unit::AST::OffsetsTest.CartesianConstruction
 Dawn::Unit::AST::OffsetsTest.UnstructuredConstruction
 Dawn::Unit::AST::OffsetsTest.NullConstruction
@@ -16,6 +18,8 @@ Dawn::Unit::AST::OffsetsTest.verticalOffset
 Dawn::Unit::AST::OffsetsTest.to_string
 
 ### Optimizer
+
+Scope: Optimizer only
 
 Dawn::Unit::Optimizer::ColoringAlgorithmTest.Test1
 Dawn::Unit::Optimizer::ColoringAlgorithmTest.Test2
