@@ -1,0 +1,98 @@
+## Neighbor chain
+
+In order to represent locations which are indirect neighbors of a starting location, that is neighbors of neighbors (of neighbors …) of the starting cell/edge/vertex, we use a list such as edge->cell->vertex or cell->cell->cell. The direct neighbors are simply edge->cell, cell->vertex and so on.
+The _target_ location type is the last element of the list. All locations of the target type traversed while following the chain’s links are selected as indirect neighbors, excluding the starting location (which may or may not be of the target type). See figure below.
+
+![figure_neighbor_chain](https://lh3.googleusercontent.com/K1uCgQpsAofO7OugbJEzHcI0h6WDA4ihjVtp7uSrL3AwhzBsRC4w1_W7JUzkPE7F41d6pW_2Ob44GqrbllGkh9-f-Ni4-Vr7Ct9evB3d_aG7Ko3nIlv8R28IZG5XOn0kS_YbVtux)
+
+A convention for the ordering of indirect neighbors must be adopted to use this concept in combination with weight vectors. But dawn doesn’t need to be aware of it.
+
+
+## Sparse dimension
+
+Needed to store data, which is local to a starting location, on the (direct or indirect) neighbors of that location.
+
+A field can be defined on an unstructured dimension (`UnstructuredFieldDimension`).
+A dimension would have a dense part and an optional sparse part. By abuse of notation we call a dimension with sparse part specified a sparse dimension.
+The dense part tells on which location type the field is defined. If no sparse part is specified, the field will have one value for each dense location.
+The sparse part is a neighbor chain whose starting element is the same location type as the dense part’s. When specified, the field will have, for each dense location, as many values as locations selected by the sparse part. This corresponds to storing, locally to a dense location, an array on its direct/indirect neighbors (specified through the neighbor chain).
+
+In a neighbor reduce, we would accept as rhs either a field with only dense part ( = reduce over direct neighbors), or same dense part as lhs’s type but non-empty sparse part ( = reduce over indirect neighbors defined by sparse part).
+
+To write into a field with non-empty sparse part, we can use the assignment expression, but with constraints on the rhs: the rhs must be an expression whose fields accessed (if any) have either 
+dense part same as lhs’s target type (last location type of sparse part) and no sparse part or
+dense part same as lhs’s starting type (first location type of sparse part) and no sparse part or
+exactly same dense and sparse parts as lhs’s.
+Such assignment expression translates into a loop (over indirect neighbors) nested into the parallelizable loop (“over the dense”). (See code generation examples at the end)
+
+
+Using sparse dimensions in combination with weights makes it necessary (at code generation) to know the dimensionality of neighbor chains beforehand. In other words a mapping such as the following is required:
+```
+|cell->edge| = 3
+|cell->cell| = 3
+|edge->edge| = 4
+|vertex->edge| = 6
+|vertex->cell| = 6
+|vertex->vertex| = 6.
+```
+However we are currently investigating how to relax this requirement.
+
+
+## Examples
+
+### E1:
+```
+gridtype triangular;
+field(e->c) a;
+field(e) b, y;
+field(c) z;
+...
+a = b * z;
+y = reduce(e->c, op=+, init=0, expr=(a), weights=[1, -1]);
+...
+```
+----- gets code generated into -----
+```
+const W[2] = [1, -1];
+for(e : edges) {
+    int i = 0;
+    for(c : cell_neighbors(e)) {
+         a(e, i) = b(e) * z(c);
+        ++i;
+}
+int i = 0;
+y(e) = 0;
+for(c : cell_neighbors(e)) {
+         y(e) += a(e, i) * W[i];
+        ++i;
+}
+}
+```
+### E2:
+```
+gridtype triangular;
+field(e->c->v) a, b;
+field(e) x, y;
+field(v) p;
+...
+a = b - p + x + 2;
+y = reduce(e->c->v, op=+, init=0, expr=(a * (b + p)), weights=[0.5, -1, -0.5, 1]);
+...
+```
+----- gets code generated into -----
+```
+const W[4] = [0.5, -1, -0.5, 1];
+for(e : edges) {
+    int i = 0;
+    for(v : indirect_neighbors(e, e->c->v)) { // neighbor chain
+        a(e, i) = b(e, i) - p(v) + x(e) + 2;
+        ++i;
+}
+int i = 0;
+y(e) = 0;
+for(v : indirect_neighbors(e, e->c->v)) { // neighbor chain
+    y(e) += (a(e, i) * (b(e, i) + p(v))) * W[i];
+    ++i;
+}
+}
+```
