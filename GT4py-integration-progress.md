@@ -1,0 +1,2 @@
+- [x] Copy stencil
+- [ ] Horizontal diffusion example
