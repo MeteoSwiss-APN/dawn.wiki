@@ -1,2 +1,4 @@
 - [x] Copy stencil
-- [ ] Horizontal diffusion example
+- [x] Horizontal diffusion example
+- [x] Tridiagonal solve example
+- [ ] Bergers example in tutorial
