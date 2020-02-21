@@ -2,4 +2,4 @@
 - [x] Horizontal diffusion example
 - [x] Tridiagonal solve example
 - [x] Bergers example in tutorial
-- [ ] Coriolis stencil
+- [x] Coriolis stencil
