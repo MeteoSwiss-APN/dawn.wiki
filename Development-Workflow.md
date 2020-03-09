@@ -1,4 +1,4 @@
-## Sprint cycle:
+## Sprint Cycle
 
 1. Local team sync
 2. Local team PO meeting
