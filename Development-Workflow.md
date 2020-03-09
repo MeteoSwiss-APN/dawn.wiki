@@ -48,7 +48,7 @@ Every item tagged with the sprint milestone should now have a clear outline, def
 
 “Design issues” should have a complementary document ready by the end of the sprint detailing how the team should go about handling it
 
-Notice here that velocity is implicitly calculated because each task that is assigned is properly defined. At the current time we are eliminating story points.
+Notice here that velocity is implicitly calculated because each task that is assigned is properly defined. At the current time we are not using story points.
 
 ### Workflow during the sprint
 
