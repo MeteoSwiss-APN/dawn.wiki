@@ -10,7 +10,7 @@
 
 Workshops: we should aim to have 1-2 of these per sprint. These may be best to have in local teams, or across Atlantic. Whichever mode, notes should be taken, added to the collection, and broadcast to the whole team.
 
-## Local team sync
+### Local team sync
 
 Review tasks from the sprint.
 
@@ -18,7 +18,7 @@ Prepare mini-presentations for the upcoming sprint review.
 
 Go through open issues and ensure there is no overlap in what was done. If there was, close those issues.
 
-## Local team PO meeting
+### Local team PO meeting
 
 Mini review of current sprint.
 
@@ -26,7 +26,7 @@ Go through tagged issues and PRs for the next and make sure PO agrees.
 
 Draft 2-3 sentences to describe the priorities for the sprint (could be just the epics planned).
 
-## PO meeting
+### PO meeting
 
 Discuss administrative issues.
 
@@ -34,7 +34,7 @@ Discuss direction of project and upcoming work.
 
 Present tagged issues and PRs for the next sprint and groom these.
 
-## Sprint planning meeting
+### Sprint planning meeting
 
 Whole team present if possible.
 
@@ -50,16 +50,20 @@ Every item tagged with the sprint milestone should now have a clear outline, def
 
 Notice here that velocity is implicitly calculated because each task that is assigned is properly defined. At the current time we are eliminating story points.
 
-## Workflow during the sprint
+### Workflow during the sprint
 
 At the end of each workday (or so) describe any blockers or relay information to the other teams about join tasks (e.g. refactoring) that may affect them.
 
 Any new PRs that were worked on should be marked with the sprint milestone
 
-## Sprint review meeting
+### Sprint review meeting
 
 Presentations on epics and large tasks.
 
 Built-in retrospective of what went well and what could be improved
 
 Review upcoming milestones and events that will impact the next few sprint cycles
+
+## Kanban Board
+
+We use Zenhub to organize tasks. There are three columns: Backlog, In Progress, and Done. During the sprint planning process, issues are tagged with "Sprint Planning" and then the specific milestone tag. Once the issue is getting addressed during the sprint, it's moved into the "In Progress" column, and finally closed.
