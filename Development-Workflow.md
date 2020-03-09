@@ -8,7 +8,7 @@
 6. Sprint review meeting with retrospective
 7. POs add a milestone tag for the next sprint
 
-## Workshops: we should aim to have 1-2 of these per sprint. These may be best to have in local teams, or across Atlantic. Whichever mode, notes should be taken, added to the collection, and broadcast to the whole team.
+Workshops: we should aim to have 1-2 of these per sprint. These may be best to have in local teams, or across Atlantic. Whichever mode, notes should be taken, added to the collection, and broadcast to the whole team.
 
 ## Local team sync
 
