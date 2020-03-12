@@ -40,7 +40,7 @@ Whole team present if possible.
 
 When a task is accepted for the sprint, ensure the sprint milestone tag is placed on the task, and remove the `Sprint Planning` label.
 
-Discuss the distribution of work for the marked items —formulate loose plan
+Discuss the distribution of work for the marked items —formulate loose plan.
 
 Discuss blockers. If there is agreement that a issue or PR is still vaguely defined, then it is either broken down into sub-tasks (if known), or switched to a “design issue”
 
