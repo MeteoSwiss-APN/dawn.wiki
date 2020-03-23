@@ -3,17 +3,17 @@
 In order to represent locations which are indirect neighbors of a starting location, that is neighbors of neighbors (of neighbors …) of the starting cell/edge/vertex, we use a list such as edge->cell->vertex or cell->edge->cell->edge->cell. The direct neighbors are simply edge->cell, cell->vertex and so on. The same element twice in a row, e.g. cell->cell is not allowed, since it is simply a shorthand (for cell->edge->cell in this case) and hence redundant. 
 The _target_ location type is the last element of the list. All locations of the target type traversed while following the chain’s links are selected as indirect neighbors, excluding the starting location (which may or may not be of the target type). See figure below.
 
-![figure_neighbor_chain]()
+![figure_neighbor_chain](https://i.imgur.com/6KjjM5z.png)
 
 A partial ordering when returning the neighbors is adapted by any mesh interface compliant with dawn. The key of the ordering is simply the distance d(X,Y) in the graph defined by the mesh. See the following examples: 
 
 The Diamond:
 
-![figure_diamond]()
+![figure_diamond](https://i.imgur.com/RwtKzCp.png)
 
 E->C->V = {{v<sub>1</sub>, v<sub>2</sub>}, {v<sub>3</sub>,v<sub>4</sub>}} since d(e,v<sub>1</sub>) = 1,  d(e,v<sub>2</sub>) = 1 and d(e,v<sub>3</sub>) = 2,  d(e,v<sub>4</sub>) = 2 (since the green vertices v<sub>3</sub>, v<sub>4</sub> need an additional "hop" via the cells, whereas the purple vertices v<sub>1</sub>, v<sub>2</sub> are connected to edge e "directly". 
 
-![figure_fan]()
+![figure_fan](https://i.imgur.com/V5Hf2dZ.png)
 
 V->C->E = {{e<sub>1</sub>, e<sub>2</sub>, e<sub>3</sub>, e<sub>4</sub>, e<sub>5</sub>, e<sub>6</sub>}. {e<sub>7</sub>, e<sub>8</sub>, e<sub>9</sub>, e<sub>10</sub>, e<sub>11</sub>, e<sub>12</sub>}
 
