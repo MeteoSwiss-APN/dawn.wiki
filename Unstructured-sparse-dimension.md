@@ -35,17 +35,18 @@ exactly same dense and sparse parts as lhs’s.
 Such assignment expression translates into a loop (over indirect neighbors) nested into the parallelizable loop (“over the dense”). (See code generation examples at the end)
 
 
-Using sparse dimensions in combination with weights makes it necessary (at code generation) to know the dimensionality of neighbor chains beforehand. In other words a mapping such as the following is required:
+Using sparse dimensions in combination with weights makes it necessary (at code generation) to know the dimensionality of neighbor chains beforehand (in order to generate meaningful error messages). This is only possible in structured meshes. For a hexagonal triangular mesh the mapping would be:
+
 ```
+|cell->vertex| = 3
 |cell->edge| = 3
-|cell->cell| = 3
-|edge->edge| = 4
 |vertex->edge| = 6
 |vertex->cell| = 6
-|vertex->vertex| = 6.
+|edge->vertex| = 2
+|edge->cell| = 2
 ```
-However we are currently investigating how to relax this requirement.
 
+Currently, no such checks are done at the point of writing (neither at compile nor runtime) and the user is responsible to put the correct number of weights. 
 
 ## Examples
 
