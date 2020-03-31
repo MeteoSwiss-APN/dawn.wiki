@@ -39,29 +39,29 @@ Lower from SIR to IIR, and optimize IIR
 ```
 /// @brief Lower to IIR and run groups
 std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>
-run(const std::shared_ptr<SIR>& stencilIR, const std::list<PassGroup>& groups,
-    const Options& options = {});
+dawn::run(const std::shared_ptr<SIR>& stencilIR, const std::list<PassGroup>& groups,
+          const Options& options = {});
 
 /// @brief Use strings in place of C++ structures
-std::map<std::string, std::string> run(const std::string& sir,
-                                       SIRSerializer::Format format = SIRSerializer::Format::Json,
-                                       const std::list<dawn::PassGroup>& groups = {},
-                                       const Options& options = {});
+std::map<std::string, std::string> dawn::run(const std::string& sir,
+                                             SIRSerializer::Format format = SIRSerializer::Format::Json,
+                                             const std::list<dawn::PassGroup>& groups = {},
+                                             const Options& options = {});
 ```
 
 Optimize IIR
 ```
 /// @brief Run groups
 std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>
-run(const std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>&
-        stencilInstantiationMap,
-    const std::list<PassGroup>& groups, const Options& options = {});
+dawn::run(const std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>&
+              stencilInstantiationMap,
+          const std::list<PassGroup>& groups, const Options& options = {});
 
 /// @brief Use strings in place of C++ structures
 std::map<std::string, std::string>
-run(const std::map<std::string, std::string>& stencilInstantiationMap,
-    IIRSerializer::Format format = IIRSerializer::Format::Json,
-    const std::list<dawn::PassGroup>& groups = {}, const Options& options = {});
+dawn::run(const std::map<std::string, std::string>& stencilInstantiationMap,
+          IIRSerializer::Format format = IIRSerializer::Format::Json,
+          const std::list<dawn::PassGroup>& groups = {}, const Options& options = {});
 ```
 
 2. Command line interface
@@ -78,13 +78,15 @@ The run methods take either stencil instantiation maps and convert these to tran
 ```
 /// @brief Run the code generation
 std::unique_ptr<TranslationUnit>
-run(const std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>& context,
-    Backend backend, const Options& options = {});
+dawn::codegen::run(const std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>& context,
+                   Backend backend, const Options& options = {});
 
-std::string run(const std::map<std::string, std::string>& stencilInstantiationMap,
-                IIRSerializer::Format format = IIRSerializer::Format::Json,
-                dawn::codegen::Backend backend = codegen::Backend::GridTools,
-                const dawn::codegen::Options& options = {});
+/// @brief Use strings in place of C++ structures
+std::string
+dawn::codegen::run(const std::map<std::string, std::string>& stencilInstantiationMap,
+                   IIRSerializer::Format format = IIRSerializer::Format::Json,
+                   dawn::codegen::Backend backend = codegen::Backend::GridTools,
+                   const dawn::codegen::Options& options = {});
 ```
 
 Additionally, there are end-to-end methods that take SIR and write out a translation unit or code string:
