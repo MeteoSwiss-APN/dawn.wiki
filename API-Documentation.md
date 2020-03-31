@@ -34,28 +34,38 @@ This is the end-to-end embedded C++ compiler using the GTClang DSL language that
 This is the core of the Dawn toolchain, and contains passes that lower from SIR to IIR, and optimize the IIR, e.g. reordering statements and fusing loops. Methods to access this are:
 
 1. C++ library:
+a. Lower from SIR to IIR, and optimize IIR
 ```
 /// @brief Lower to IIR and run groups
 std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>
 run(const std::shared_ptr<SIR>& stencilIR, const std::list<PassGroup>& groups,
     const Options& options = {});
 
+/// @brief Use strings in place of C++ structures
 std::map<std::string, std::string> run(const std::string& sir,
                                        SIRSerializer::Format format = SIRSerializer::Format::Json,
                                        const std::list<dawn::PassGroup>& groups = {},
                                        const Options& options = {});
+```
 
+b. Optimize IIR
+```
 /// @brief Run groups
 std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>
 run(const std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>&
         stencilInstantiationMap,
     const std::list<PassGroup>& groups, const Options& options = {});
 
+/// @brief Use strings in place of C++ structures
 std::map<std::string, std::string>
 run(const std::map<std::string, std::string>& stencilInstantiationMap,
     IIRSerializer::Format format = IIRSerializer::Format::Json,
     const std::list<dawn::PassGroup>& groups = {}, const Options& options = {});
+```
 
+## Code Generation
+
+```
 /// @brief Compile SIR to a translation unit
 std::unique_ptr<codegen::TranslationUnit>
 compile(const std::shared_ptr<SIR>& stencilIR,
