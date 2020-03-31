@@ -2,7 +2,7 @@
 
 In many aspects, the Dawn toolchain code organization is designed to follow the component structure in LLVM. There are frontends that write to a stencil intermediate representation (SIR), an optimizer that lowers this to a internal parallel intermediate representation (IIR) and runs optimization pass groups, then code generation backends that take this internal intermediate representation and generate code that can be understood by system compilers.
 
-As far as possible, dawn provides a C++ library, C and python bindings, and command line tools to access each toolchain component.
+As far as possible, dawn provides multiple ways of accessing its features: a C++ library with documented public interface, python bindings, and command line tools to access each toolchain component.
 
 ## Frontend
 
