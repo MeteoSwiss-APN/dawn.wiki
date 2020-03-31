@@ -66,6 +66,17 @@ run(const std::map<std::string, std::string>& stencilInstantiationMap, const std
 
 The `dawn/bin/dawn-opt` executable accepts from stdin or file an SIR or IIR to lower and/or optimize, and writes IIR to stdout or a file.
 
+3. Python
+
+The pybind11 bindings wrap the string-based methods described above, but because Python does not allow overloading they are named slightly differently. Therefore, the prototypes for the calls are
+
+```
+def run_optimizer_sir(sir : str, format : str, groups : [str], options : OptimizerOptions) -> {str:str}
+
+def run_optimizer_iir(stencil_instantiation_map : {str,str},
+                      format : str, groups : [str], options : OptimizerOptions) -> {str:str}
+```
+
 ## Code Generation
 
 The backends consume IIR and generate code with parallel abstractions that can be understood by other compilers.
