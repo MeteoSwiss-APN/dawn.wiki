@@ -118,3 +118,14 @@ std::string compile(const std::string& sir, const std::string& format,
 2. Command line interface
 
 The `dawn/bin/dawn-codegen` utility accepts IIR and writes a code string to stdout or a file (if `-o` is passed).
+
+3. Python
+
+```
+def run_codegen(stencil_instantiation_map : {str,str},
+                format : str, backend : str, options : OptimizerOptions) -> str
+
+def compile_sir(sir : str, format : str,
+                groups : [str], optimizer_options : OptimizerOptions,
+                backend : str, codegen_options : CodeGenOptions) -> str
+```
