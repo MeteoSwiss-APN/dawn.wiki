@@ -43,10 +43,9 @@ dawn::run(const std::shared_ptr<SIR>& stencilIR, const std::list<PassGroup>& gro
           const Options& options = {});
 
 /// @brief Use strings in place of C++ structures
-std::map<std::string, std::string> dawn::run(const std::string& sir,
-                                             SIRSerializer::Format format = SIRSerializer::Format::Json,
-                                             const std::list<dawn::PassGroup>& groups = {},
-                                             const Options& options = {});
+std::map<std::string, std::string> run(const std::string& sir, const std::string& format,
+                                       const std::list<std::string>& groups = {},
+                                       const Options& options = {});
 ```
 
 Optimize IIR
@@ -59,9 +58,8 @@ dawn::run(const std::map<std::string, std::shared_ptr<iir::StencilInstantiation>
 
 /// @brief Use strings in place of C++ structures
 std::map<std::string, std::string>
-dawn::run(const std::map<std::string, std::string>& stencilInstantiationMap,
-          IIRSerializer::Format format = IIRSerializer::Format::Json,
-          const std::list<dawn::PassGroup>& groups = {}, const Options& options = {});
+run(const std::map<std::string, std::string>& stencilInstantiationMap, const std::string& format,
+    const std::list<std::string>& groups = {}, const Options& options = {});
 ```
 
 2. Command line interface
@@ -82,11 +80,9 @@ dawn::codegen::run(const std::map<std::string, std::shared_ptr<iir::StencilInsta
                    Backend backend, const Options& options = {});
 
 /// @brief Use strings in place of C++ structures
-std::string
-dawn::codegen::run(const std::map<std::string, std::string>& stencilInstantiationMap,
-                   IIRSerializer::Format format = IIRSerializer::Format::Json,
-                   dawn::codegen::Backend backend = codegen::Backend::GridTools,
-                   const dawn::codegen::Options& options = {});
+std::string run(const std::map<std::string, std::string>& stencilInstantiationMap,
+                const std::string& format, const std::string& backend,
+                const dawn::codegen::Options& options = {});
 ```
 
 Additionally, there are end-to-end methods that take SIR and write out a translation unit or code string:
@@ -100,12 +96,12 @@ compile(const std::shared_ptr<SIR>& stencilIR,
         codegen::Backend backend = codegen::Backend::GridTools,
         const codegen::Options& codegenOptions = {});
 
-std::string compile(const std::string& sir,
-                    SIRSerializer::Format format = SIRSerializer::Format::Json,
-                    const std::list<PassGroup>& passGroups = defaultPassGroups(),
-                    const Options& optimizerOptions = {},
-                    codegen::Backend backend = codegen::Backend::GridTools,
+/// @brief Use strings in place of C++ structures
+std::string compile(const std::string& sir, const std::string& format,
+                    const std::list<std::string>& passGroups = defaultPassGroupsStrings(),
+                    const Options& optimizerOptions = {}, const std::string& backend = "GridTools",
                     const codegen::Options& codegenOptions = {});
+
 ```
 
 2. Command line interface
