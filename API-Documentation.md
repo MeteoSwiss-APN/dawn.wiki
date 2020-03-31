@@ -8,14 +8,14 @@ As far as possible, Dawn provides multiple ways of accessing its features: a C++
 
 The GT4Py frontend (not part of this repository), can write out the SIR that the Dawn toolchain consumes. However, the Dawn toolchain comes with one built-in embedded C++ frontend called GTClang. While originally a research project, it remains here mostly a proof of concept for ease of debugging. There are two methods to use this frontend:
 
-1. C++ library:
+1. C++ library
 ```
 std::shared_ptr<dawn::SIR>
 gtclang::run(const std::string& fileName, const gtclang::ParseOptions& options = {})
 ```
 This takes a C++ file (`fileName`) and parsing options, and emits SIR.
 
-2. Command line interface:
+2. Command line interface
 
 a. Parsing utility
 ```
@@ -33,7 +33,8 @@ This is the end-to-end embedded C++ compiler using the GTClang DSL language that
 
 This is the core of the Dawn toolchain, and contains passes that lower from SIR to IIR, and optimize the IIR, e.g. reordering statements and fusing loops. Methods to access this are:
 
-1. C++ library:
+1. C++ library
+
 a. Lower from SIR to IIR, and optimize IIR
 ```
 /// @brief Lower to IIR and run groups
@@ -63,7 +64,30 @@ run(const std::map<std::string, std::string>& stencilInstantiationMap,
     const std::list<dawn::PassGroup>& groups = {}, const Options& options = {});
 ```
 
+2. Command line interface
+
+The `dawn-opt` executable accepts from stdin or file an SIR or IIR to lower and/or optimize.
+
 ## Code Generation
+
+The backends consume IIR and generate code with parallel abstractions that can be understood by other compilers.
+
+1. C++ library
+The run methods take either stencil instantiation maps and convert these to translation units, or take a string IIR and convert it to a string of code.
+
+```
+/// @brief Run the code generation
+std::unique_ptr<TranslationUnit>
+run(const std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>& context,
+    Backend backend, const Options& options = {});
+
+std::string run(const std::map<std::string, std::string>& stencilInstantiationMap,
+                IIRSerializer::Format format = IIRSerializer::Format::Json,
+                dawn::codegen::Backend backend = codegen::Backend::GridTools,
+                const dawn::codegen::Options& options = {});
+```
+
+Additionally, there are end-to-end methods that take SIR and write out a translation unit or code string:
 
 ```
 /// @brief Compile SIR to a translation unit
