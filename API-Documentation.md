@@ -17,13 +17,13 @@ This takes a C++ file (`fileName`) and parsing options, and emits SIR.
 
 2. Command line interface
 
-a. Parsing utility
+Parsing utility
 ```
 $ gtclang/bin/gtc-parse
 ```
 This takes a C++ DSL file and writes SIR to file, if `-o outfile.sir`, or stdout.
 
-b. End-to-end executable (**deprecated**)
+There is also an end-to-end executable aptly named gtclang
 ```
 $ gtclang/bin/gtclang
 ```
@@ -35,7 +35,7 @@ This is the core of the Dawn toolchain, and contains passes that lower from SIR 
 
 1. C++ library
 
-a. Lower from SIR to IIR, and optimize IIR
+Lower from SIR to IIR, and optimize IIR
 ```
 /// @brief Lower to IIR and run groups
 std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>
@@ -49,7 +49,7 @@ std::map<std::string, std::string> run(const std::string& sir,
                                        const Options& options = {});
 ```
 
-b. Optimize IIR
+Optimize IIR
 ```
 /// @brief Run groups
 std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>
@@ -66,7 +66,7 @@ run(const std::map<std::string, std::string>& stencilInstantiationMap,
 
 2. Command line interface
 
-The `dawn-opt` executable accepts from stdin or file an SIR or IIR to lower and/or optimize.
+The `dawn/bin/dawn-opt` executable accepts from stdin or file an SIR or IIR to lower and/or optimize, and writes IIR to stdout or a file.
 
 ## Code Generation
 
@@ -105,3 +105,7 @@ std::string compile(const std::string& sir,
                     codegen::Backend backend = codegen::Backend::GridTools,
                     const codegen::Options& codegenOptions = {});
 ```
+
+2. Command line interface
+
+The `dawn/bin/dawn-codegen` utility accepts IIR and writes a code string to stdout or a file (if `-o` is passed).
