@@ -43,9 +43,9 @@ dawn::run(const std::shared_ptr<SIR>& stencilIR, const std::list<PassGroup>& gro
           const Options& options = {});
 
 /// @brief Use strings in place of C++ structures
-std::map<std::string, std::string> run(const std::string& sir, const std::string& format,
-                                       const std::list<std::string>& groups = {},
-                                       const Options& options = {});
+std::map<std::string, std::string>
+dawn::run(const std::string& sir, const std::string& format,
+          const std::list<std::string>& groups = {}, const Options& options = {});
 ```
 
 Optimize IIR
@@ -58,8 +58,8 @@ dawn::run(const std::map<std::string, std::shared_ptr<iir::StencilInstantiation>
 
 /// @brief Use strings in place of C++ structures
 std::map<std::string, std::string>
-run(const std::map<std::string, std::string>& stencilInstantiationMap, const std::string& format,
-    const std::list<std::string>& groups = {}, const Options& options = {});
+dawn::run(const std::map<std::string, std::string>& stencilInstantiationMap, const std::string& format,
+          const std::list<std::string>& groups = {}, const Options& options = {});
 ```
 
 2. Command line interface
@@ -72,9 +72,11 @@ The pybind11 bindings wrap the string-based methods described above, but because
 
 ```
 def run_optimizer_sir(sir : str, format : str, groups : [str], options : OptimizerOptions) -> {str:str}
+    """Lower the sir (protobuf string) to a stencil instantiation map and run optimizer groups."""
 
 def run_optimizer_iir(stencil_instantiation_map : {str,str},
                       format : str, groups : [str], options : OptimizerOptions) -> {str:str}
+    """Run optimizer groups on the stencil instantiation map."""
 ```
 
 ## Code Generation
@@ -91,9 +93,10 @@ dawn::codegen::run(const std::map<std::string, std::shared_ptr<iir::StencilInsta
                    Backend backend, const Options& options = {});
 
 /// @brief Use strings in place of C++ structures
-std::string run(const std::map<std::string, std::string>& stencilInstantiationMap,
-                const std::string& format, const std::string& backend,
-                const dawn::codegen::Options& options = {});
+std::string
+dawn::run(const std::map<std::string, std::string>& stencilInstantiationMap,
+          const std::string& format, const std::string& backend,
+          const dawn::codegen::Options& options = {});
 ```
 
 Additionally, there are end-to-end methods that take SIR and write out a translation unit or code string:
@@ -108,10 +111,11 @@ compile(const std::shared_ptr<SIR>& stencilIR,
         const codegen::Options& codegenOptions = {});
 
 /// @brief Use strings in place of C++ structures
-std::string compile(const std::string& sir, const std::string& format,
-                    const std::list<std::string>& passGroups = defaultPassGroupsStrings(),
-                    const Options& optimizerOptions = {}, const std::string& backend = "GridTools",
-                    const codegen::Options& codegenOptions = {});
+std::string
+dawn::compile(const std::string& sir, const std::string& format,
+              const std::list<std::string>& passGroups = defaultPassGroupsStrings(),
+              const Options& optimizerOptions = {}, const std::string& backend = "GridTools",
+              const codegen::Options& codegenOptions = {});
 
 ```
 
