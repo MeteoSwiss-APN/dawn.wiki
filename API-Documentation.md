@@ -39,13 +39,16 @@ Lower from SIR to IIR, and optimize IIR
 ```
 /// @brief Lower to IIR and run groups
 std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>
-dawn::run(const std::shared_ptr<SIR>& stencilIR, const std::list<PassGroup>& groups,
+dawn::run(const std::shared_ptr<SIR>& stencilIR,
+          const std::list<PassGroup>& groups,
           const Options& options = {});
 
 /// @brief Use strings in place of C++ structures
 std::map<std::string, std::string>
-dawn::run(const std::string& sir, const std::string& format,
-          const std::list<std::string>& groups = {}, const Options& options = {});
+dawn::run(const std::string& sir,
+          SIRSerializer::Format format,
+          const std::list<PassGroup>& groups = {},
+          const Options& options = {});
 ```
 
 Optimize IIR
@@ -54,12 +57,15 @@ Optimize IIR
 std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>
 dawn::run(const std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>&
               stencilInstantiationMap,
-          const std::list<PassGroup>& groups, const Options& options = {});
+          const std::list<PassGroup>& groups,
+          const Options& options = {});
 
 /// @brief Use strings in place of C++ structures
 std::map<std::string, std::string>
-dawn::run(const std::map<std::string, std::string>& stencilInstantiationMap, const std::string& format,
-          const std::list<std::string>& groups = {}, const Options& options = {});
+dawn::run(const std::map<std::string, std::string>& stencilInstantiationMap,
+    IIRSerializer::Format format,
+    const std::list<PassGroup>& groups = {},
+    const Options& options = {});
 ```
 
 2. Command line interface
@@ -90,12 +96,14 @@ The run methods take either stencil instantiation maps and convert these to tran
 /// @brief Run the code generation
 std::unique_ptr<TranslationUnit>
 dawn::codegen::run(const std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>& context,
-                   Backend backend, const Options& options = {});
+                   Backend backend,
+                   const Options& options = {});
 
 /// @brief Use strings in place of C++ structures
 std::string
 dawn::run(const std::map<std::string, std::string>& stencilInstantiationMap,
-          const std::string& format, const std::string& backend,
+          const std::string& format,
+          const std::string& backend,
           const dawn::codegen::Options& options = {});
 ```
 
@@ -104,17 +112,19 @@ Additionally, there are end-to-end methods that take SIR and write out a transla
 ```
 /// @brief Compile SIR to a translation unit
 std::unique_ptr<codegen::TranslationUnit>
-compile(const std::shared_ptr<SIR>& stencilIR,
-        const std::list<PassGroup>& passGroups = defaultPassGroups(),
-        const Options& optimizerOptions = {},
-        codegen::Backend backend = codegen::Backend::GridTools,
-        const codegen::Options& codegenOptions = {});
+dawn::compile(const std::shared_ptr<SIR>& stencilIR,
+              const std::list<PassGroup>& passGroups = defaultPassGroups(),
+              const Options& optimizerOptions = {},
+              codegen::Backend backend = codegen::Backend::GridTools,
+              const codegen::Options& codegenOptions = {});
 
 /// @brief Use strings in place of C++ structures
 std::string
-dawn::compile(const std::string& sir, const std::string& format,
-              const std::list<std::string>& passGroups = defaultPassGroupsStrings(),
-              const Options& optimizerOptions = {}, const std::string& backend = "GridTools",
+dawn::compile(const std::string& sir,
+              SIRSerializer::Format format,
+              const std::list<PassGroup>& passGroups = defaultPassGroups(),
+              const Options& optimizerOptions = {},
+              codegen::Backend backend = codegen::Backend::GridTools,
               const codegen::Options& codegenOptions = {});
 
 ```
