@@ -142,9 +142,14 @@ The `dawn/bin/dawn-codegen` utility accepts IIR and writes a code string to stdo
 
 ```
 def run_codegen(stencil_instantiation_map : {str,str},
-                format : str, backend : str, options : OptimizerOptions) -> str
+                format = IIRSerialzer.Byte : IIRSerializer,
+                backend = CodeGenBackend.GridTools : CodeGenBackend,
+                options OptimizerOptions() : OptimizerOptions) -> str
 
-def compile_sir(sir : str, format : str,
-                groups : [str], optimizer_options : OptimizerOptions,
-                backend : str, codegen_options : CodeGenOptions) -> str
+def compile_sir(sir : str,
+                format = SIRSerialzer.Byte : SIRSerializer,
+                optimizer_groups = default_pass_groups() : [PassGroup],
+                optimizer_options = OptimizerOptions() : OptimizerOptions,
+                codegen_backend = CodeGenBackend.GridTools : CodeGenBackend,
+                codegen_options OptimizerOptions() : OptimizerOptions) -> str
 ```
