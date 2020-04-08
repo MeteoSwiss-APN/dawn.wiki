@@ -38,34 +38,34 @@ This is the core of the Dawn toolchain, and contains passes that lower from SIR 
 Lower from SIR to IIR, and optimize IIR
 ```
 /// @brief Lower to IIR and run groups
-std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>
-dawn::run(const std::shared_ptr<SIR>& stencilIR,
-          const std::list<PassGroup>& groups,
-          const Options& options = {});
+std::map<std::string, std::shared_ptr<dawn::iir::StencilInstantiation>>
+dawn::run(const std::shared_ptr<dawn::SIR>& stencilIR,
+          const std::list<dawn::PassGroup>& groups,
+          const dawn::Options& options = {});
 
 /// @brief Use strings in place of C++ structures
 std::map<std::string, std::string>
 dawn::run(const std::string& sir,
-          SIRSerializer::Format format,
-          const std::list<PassGroup>& groups = {},
-          const Options& options = {});
+          dawn::SIRSerializer::Format format,
+          const std::list<dawn::PassGroup>& groups = {},
+          const dawn::Options& options = {});
 ```
 
 Optimize IIR
 ```
 /// @brief Run groups
-std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>
-dawn::run(const std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>&
+std::map<std::string, std::shared_ptr<dawn::iir::StencilInstantiation>>
+dawn::run(const std::map<std::string, std::shared_ptr<dawn::iir::StencilInstantiation>>&
               stencilInstantiationMap,
-          const std::list<PassGroup>& groups,
-          const Options& options = {});
+          const std::list<dawn::PassGroup>& groups,
+          const dawn::Options& options = {});
 
 /// @brief Use strings in place of C++ structures
 std::map<std::string, std::string>
 dawn::run(const std::map<std::string, std::string>& stencilInstantiationMap,
-    IIRSerializer::Format format,
-    const std::list<PassGroup>& groups = {},
-    const Options& options = {});
+          dawn::IIRSerializer::Format format,
+          const std::list<dawn::PassGroup>& groups = {},
+          const dawn::Options& options = {});
 ```
 
 2. Command line interface
@@ -77,17 +77,22 @@ The `dawn/bin/dawn-opt` executable accepts from stdin or file an SIR or IIR to l
 The pybind11 bindings wrap the string-based methods described above, but because Python does not allow overloading they are named slightly differently. Therefore, the prototypes for the calls are
 
 ```
-def run_optimizer_sir(sir : str, format : str, groups : [str], options : OptimizerOptions) -> {str:str}
+def run_optimizer_sir(sir : str,
+                      format = SIRSerializerFormat.Byte : str,
+                      groups = [] : [PassGroup],
+                      options = OptimizerOptions() : OptimizerOptions) -> {str:str}
     """Lower the sir (protobuf string) to a stencil instantiation map and run optimizer groups."""
 
 def run_optimizer_iir(stencil_instantiation_map : {str,str},
-                      format : str, groups : [str], options : OptimizerOptions) -> {str:str}
+                      format = IIRSerializerFormat.Byte : str,
+                      groups = [] : [PassGroup],
+                      options = OptimizerOptions() : OptimizerOptions) -> {str:str}
     """Run optimizer groups on the stencil instantiation map."""
 ```
 
 ## Code Generation
 
-The backends consume IIR and generate code with parallel abstractions that can be understood by other compilers.
+The backends consume stencil instantiation maps and generate code with parallel abstractions that can be understood by other compilers.
 
 1. C++ library
 The run methods take either stencil instantiation maps and convert these to translation units, or take a string IIR and convert it to a string of code.
@@ -96,36 +101,36 @@ The run methods take either stencil instantiation maps and convert these to tran
 /// @brief Run the code generation
 std::unique_ptr<TranslationUnit>
 dawn::codegen::run(const std::map<std::string, std::shared_ptr<iir::StencilInstantiation>>& context,
-                   Backend backend,
-                   const Options& options = {});
+                   dawn::codegen::Backend backend,
+                   const dawn::codegen::Options& options = {});
 
 /// @brief Use strings in place of C++ structures
 std::string
-dawn::run(const std::map<std::string, std::string>& stencilInstantiationMap,
-          const std::string& format,
-          const std::string& backend,
-          const dawn::codegen::Options& options = {});
+dawn::codegen::run(const std::map<std::string, std::string>& stencilInstantiationMap,
+                   dawn::IIRSerializer::Format format,
+                   const std::string& backend,
+                   const dawn::codegen::Options& options = {});
 ```
 
 Additionally, there are end-to-end methods that take SIR and write out a translation unit or code string:
 
 ```
 /// @brief Compile SIR to a translation unit
-std::unique_ptr<codegen::TranslationUnit>
-dawn::compile(const std::shared_ptr<SIR>& stencilIR,
-              const std::list<PassGroup>& passGroups = defaultPassGroups(),
-              const Options& optimizerOptions = {},
-              codegen::Backend backend = codegen::Backend::GridTools,
-              const codegen::Options& codegenOptions = {});
+std::unique_ptr<dawn::codegen::TranslationUnit>
+dawn::compile(const std::shared_ptr<dawn::SIR>& stencilIR,
+              const std::list<dawn::PassGroup>& passGroups = defaultPassGroups(),
+              const dawn::Options& optimizerOptions = {},
+              dawn::codegen::Backend backend = dawn::codegen::Backend::GridTools,
+              const dawn::codegen::Options& codegenOptions = {});
 
 /// @brief Use strings in place of C++ structures
 std::string
 dawn::compile(const std::string& sir,
-              SIRSerializer::Format format,
-              const std::list<PassGroup>& passGroups = defaultPassGroups(),
-              const Options& optimizerOptions = {},
-              codegen::Backend backend = codegen::Backend::GridTools,
-              const codegen::Options& codegenOptions = {});
+              dawn::SIRSerializer::Format format,
+              const std::list<dawn::PassGroup>& passGroups = dawn::defaultPassGroups(),
+              const dawn::Options& optimizerOptions = {},
+              dawn::codegen::Backend backend = dawn::codegen::Backend::GridTools,
+              const dawn::codegen::Options& codegenOptions = {});
 
 ```
 
