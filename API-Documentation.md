@@ -147,7 +147,7 @@ def run_codegen(stencil_instantiation_map : {str,str},
                 options OptimizerOptions() : OptimizerOptions) -> str
 
 def compile_sir(sir : str,
-                format = SIRSerialzer.Byte : SIRSerializer,
+                format = SIRSerializer.Byte : SIRSerializer,
                 optimizer_groups = default_pass_groups() : [PassGroup],
                 optimizer_options = OptimizerOptions() : OptimizerOptions,
                 codegen_backend = CodeGenBackend.GridTools : CodeGenBackend,
