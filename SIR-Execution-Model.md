@@ -7,7 +7,7 @@ Every vertical region will start its execution after all the previous vertical r
 
 - *vertical_regions* are executed sequentially in the order they appear,
 - *statements* inside *vertical_regions* are executed as (sequential) for-loops
-  over the k-range,
+  over the k-range, (exception: variable declarations, see below)
 - a *statement* inside the *vertical_region* is executed as a parallel for-loop over the horizontal dimension(s) with no guarantee on how statements are executed.
 
 
@@ -40,6 +40,23 @@ translates into the following pseudo code
 ```
 
 where `parfor ij` means that there is no guarantee of the order in which horizontal points are executed.
+
+### Variable declarations
+- variable declarations inside a vertical region are _grid-point-local_, i.e. there is one variable per grid point
+
+#### Example
+```cpp
+   1 vertical_region(k_start, k_end)
+   2   var my_var = some_expression
+```
+
+behaves like
+```cpp
+   1  for k = k_start:k_end
+   2    2d_temporary my_var
+   3    parfor ij
+   4      my_var(i,j) = some_expression
+```
 
 ### Compute Domain
 If the vertical region does not specify any horizontal extent, we extend the computation of every statement to ensure that all the data is present that every statement can be executed on the compute domain.
